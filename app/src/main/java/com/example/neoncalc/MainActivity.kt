@@ -50,7 +50,7 @@ class MainActivity : Activity() {
    else->{val st=p;while(p<s.length&&(s[p].isDigit()||s[p]=='.'))p++;if(st==p)error("number expected");s.substring(st,p).toDouble()}}}
   term={var x=factor();ws();while(p<s.length&&(s[p]=='*'||s[p]=='/')){val op=s[p++];val y=factor();x=if(op=='*')x*y else x/y;ws()};x}
   expr={var x=term();ws();while(p<s.length&&(s[p]=='+'||s[p]=='-')){val op=s[p++];val y=term();x=if(op=='+')x+y else x-y;ws()};x}
-  val x=expr();ws();if(p!=s.length||!x.isFinite())error("invalid");x
+  val x=expr();ws();if(p!=s.length||!x.isFinite())error("invalid");return x
  }
  private fun fmt(x:Double):String{if(!x.isFinite())error("undefined");return java.math.BigDecimal(x.toString()).stripTrailingZeros().toPlainString()}
 }
